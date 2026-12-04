@@ -29,6 +29,6 @@ export function Verse({ verse, className = "" }: { verse: { arabic: string; tran
     <cite className="verse-source">{verse.source}</cite>
   </blockquote>;
 }
-export function Heading({ label, children }: { label: string; children: React.ReactNode }) {
-  return <div className="section-heading"><p className="eyebrow reveal">{label}</p><h2 className="reveal">{children}</h2></div>;
+export function Heading({ label, children }: { label?: string; children: React.ReactNode }) {
+  return <div className="section-heading">{label && <p className="eyebrow reveal">{label}</p>}<h2 className="reveal">{children}</h2></div>;
 }
