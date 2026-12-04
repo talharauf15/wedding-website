@@ -62,6 +62,10 @@ export default function Home() {
         <ul className="rsvp-actions reveal">{rsvp.names.map((n) => <li key={n}>{n}</li>)}</ul>
       </section>
 
+      <section id="contact" className="section contact center"><Heading label="Contact">Get in <em>touch</em></Heading>
+        <ul className="rsvp-contacts reveal">{rsvp.contacts.map(([n, tel]) => <li key={tel}>{n}<a href={`tel:+92${tel.slice(1)}`} aria-label={`Call ${n}`}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></svg>{tel}</a></li>)}</ul>
+      </section>
+
       <section id="closing" className="closing"><div className="closing-background" data-parallax="40"><Photo id="closing" /><div className="closing-wash" /></div><Arch /><div className="closing-copy center"><p className="eyebrow reveal">Until then</p><h2 className="reveal">We can’t wait to<br /><em>celebrate</em> with you</h2><p className="body reveal">Your presence, prayers and duas mean the world to us.</p><Ornament /><p className="closing-names reveal">{wedding.bride}<em>&amp;</em>{wedding.groom}</p><p className="meta reveal">{wedding.dateNumeric}</p><p className="hashtag reveal">{wedding.hashtags.map((tag, i) => <span key={tag}>{i > 0 && <span className="inline-diamond" />}#{tag}</span>)}</p></div><footer><a className="monogram" href="#hero"><ArchMark />{wedding.monogram}</a><p>With love, from our families to yours</p><a href="#hero">{wedding.city} · 2027 <span aria-hidden="true">↑</span></a></footer></section>
     </main>
   </>;

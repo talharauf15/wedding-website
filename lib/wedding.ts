@@ -60,10 +60,11 @@ export const verses = {
 
 // RSVP: guests are asked to respond to these hosts.
 export const rsvp = {
+  contacts: [["Tahir Hussain", "03212670693"], ["M Mohyudin", "03025686990"], ["M Asad", "03073788644"], ["M Ahmed", "03013137249"], ["Ali Ijaz", "03016063707"]],
   names: ["Asghar Hussain & son", "M Nawaz & son", "Ali Ijaz & sons", "M Rauf & sons", "M Muqeet & sons", "M Imran & son", "Zain Ali Sultan", "M Basit"],
 };
 
-export const navigation =[["hero", "Home"], ["invitation", "Invitation"], ["story", "Our Story"], ["events", "Events"], ["party", "Bride’s Side"], ["schedule", "Schedule"], ["venue", "Venue"], ["rsvp", "Looking Forward"]];
+export const navigation =[["hero", "Home"], ["invitation", "Invitation"], ["story", "Our Story"], ["events", "Events"], ["party", "Bride’s Side"], ["schedule", "Schedule"], ["venue", "Venue"], ["rsvp", "Looking Forward"], ["contact", "Contact"]];
 // `position` is optional object-position ("50% 70%" shows more of the lower
 // image). These arch crops are tight, so it controls what actually survives.
 export const photos: Record<string, { src: string; alt: string; position?: string; zoom?: number }> = {

@@ -241,6 +241,11 @@ html[data-opening] .opening-copy { opacity: 0; }
 .venue-copy h3 { font-size: 32px; }
 .venue-copy .eyebrow { line-height: 1.9; }
 .venue-actions { display: grid; gap: 12px; }
+.contact { background: var(--ivory2); }
+.rsvp-contacts { list-style: none; justify-items: center; padding: 0; margin: 32px 0 0; display: grid; gap: 22px; font-family: var(--serif); font-size: 20px; color: #1b3a2b; }
+.rsvp-contacts li { display: flex; flex-direction: column; align-items: center; gap: 10px; padding-bottom: 22px; width: 100%; max-width: 260px; border-bottom: 1px solid #b69a6240; }
+.rsvp-contacts li:last-child { border-bottom: 0; padding-bottom: 0; }
+.rsvp-contacts a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 22px; border: 1px solid #b69a62; min-height: 44px; font-family: var(--sans); font-size: 14px; letter-spacing: 0.08em; color: #7a6a3c; text-decoration: none; }
 .venue-pending { font-size: 13px; line-height: 1.8; color: #606252; border-top: 1px solid #b69a6266; padding-top: 16px; }
 .fading { opacity: 0; }
 .closing { background: var(--green); color: var(--ivory2); position: relative; isolation: isolate; padding-top: 144px; overflow: hidden; }
