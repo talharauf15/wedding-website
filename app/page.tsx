@@ -11,7 +11,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ i
   const events = guestEvents((await searchParams).i);
   const invited = events.length > 0;
   const main = events.find(e => e.id === "baraat") ?? events[0];
-  const hidden = invited ? [] : ["events", "schedule", "venue", "contact"];
+  // The bride's side is hidden from the base URL and from Walima-only combinations; the all-three invite sees it.
+  const showParty = invited && (events.length === 3 || !events.some(e => e.id === "walima"));
+  const hidden = [...(invited ? [] : ["events", "schedule", "venue", "contact"]), ...(showParty ? [] : ["party"])];
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
     <svg className="clip-definitions" aria-hidden="true"><defs><clipPath id="portrait-arch" clipPathUnits="objectBoundingBox"><path d="M0 1V.513C0 .205 .323 .103 .5 0C.677 .103 1 .205 1 .513V1Z" /></clipPath><clipPath id="landscape-arch" clipPathUnits="objectBoundingBox"><path d="M0 1V.667C0 .267 .323 .133 .5 0C.677 .133 1 .267 1 .667V1Z" /></clipPath><clipPath id="hero-arch" clipPathUnits="objectBoundingBox"><path d="M0 1V.633C0 .247 .318 .127 .5 0C.682 .127 1 .247 1 .633V1Z" /></clipPath></defs></svg>
@@ -51,14 +53,14 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ i
       </section> : <section id="events" className="section center"><Heading label="The Celebrations">Event details</Heading><p className="body reveal">Dates, venues and timings are in the personal invitation link we sent you.</p></section>}
 
 
-      <section id="party" className="section party"><Heading label="The Bride’s Side">Standing beside <em>her</em></Heading>
+      {showParty && <section id="party" className="section party"><Heading label="The Bride’s Side">Standing beside <em>her</em></Heading>
         {brideParty.map(group => <div className="party-group" key={group.label}>
           <div className="party-label reveal"><span className="short-rule" /><p className="eyebrow">{group.label}</p><span className="short-rule" /></div>
           {group.people.some(person => person.src)
             ? <div className="party-grid">{group.people.map((person, i) => <article className="party-card reveal settle" key={`${group.label}-${i}`} style={{ transitionDelay: `${i * 110}ms` }}><Photo photo={{ src: person.src ?? "", alt: person.alt ?? `${person.name}, portrait`, position: person.position, zoom: person.zoom }} className="portrait-arch" sizes="(min-width: 1100px) 275px, (min-width: 768px) 230px, 45vw" /><h3>{person.name}</h3><p>{person.role}</p></article>)}</div>
             : <p className="party-names reveal">{group.people.map((person, i) => <span className="party-name" key={`${group.label}-${i}`}>{person.name}</span>)}</p>}
         </div>)}
-      </section>
+      </section>}
 
       {invited && <section id="schedule" className="section schedule"><Heading label={["On the Day", "Through Both Days", "Through the Three Days"][events.length - 1]}>Every moment, together</Heading><Schedule events={events} /></section>}
 
