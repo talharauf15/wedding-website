@@ -10,9 +10,9 @@ export const wedding = {
   hashtags: ["RameenFindsHerJhanzaib", "RamZaib"],
 };
 export const events = [
-  { id: "mehndi", name: "Mehndi & Nikkah", day: "Thursday", date: "14 January 2027", short: "Thu 14 Jan", time: "5:00 PM", dress: "White eastern traditional with shawl or chadar", description: "The nikkah is performed, followed by an evening of colour, candlelight, and celebration with our loved ones.", photo: "Mehndi florals, marigold & candlelight", venue: "Bride's Home", address: "Partab Nagar", mapQuery: "31.412519,73.066630", schedule: [["5:00 PM", "Guest Arrival", ""], ["5:30 PM", "Nikkah Ceremony", ""], ["6:30 PM", "Mehndi Celebration", ""], ["8:00 PM", "Dinner", ""], ["9:30 PM", "Closing", ""]] },
+  { id: "mehndi", name: "Mehndi & Nikkah", day: "Thursday", date: "14 January 2027", short: "Thu 14 Jan", time: "5:00 PM", dress: "White eastern traditional with shawl or chadar", description: "The nikkah is performed, followed by an evening of colour, candlelight, and celebration with our loved ones.", photo: "Mehndi florals, marigold & candlelight", venue: "Bride's Home", address: "House # P91, Street # 5, Qasimabad, Jhang Road", mapQuery: "31.412519,73.066630", schedule: [["5:00 PM", "Guest Arrival", ""], ["5:30 PM", "Nikkah Ceremony", ""], ["6:30 PM", "Mehndi Celebration", ""], ["8:00 PM", "Dinner", ""], ["9:30 PM", "Closing", ""]] },
   { id: "baraat", name: "Baraat", day: "Saturday", date: "16 January 2027", short: "Sat 16 Jan", time: "11:30 AM – 4:00 PM", dress: "Eastern traditional with waistcoat", description: "The baraat arrives, and the day closes with lunch and rukhsati.", photo: "Baraat arrival, arched entrance, evening light", venue: "Defense Paradise Marquee & Marriage Hall", address: "", mapQuery: "31.3800113,73.043715", schedule: [["11:30 AM", "Guest Arrival", ""], ["12:00 PM", "Baraat Arrival", ""], ["1:30 PM", "Lunch", ""], ["3:30 PM", "Rukhsati", ""]] },
-  { id: "walima", name: "Walima", day: "Sunday", date: "17 January 2027", short: "Sun 17 Jan", time: "11:30 AM – 4:00 PM", dress: "Formal western suit", description: "Join our families for an afternoon of gratitude, warm wishes, and lunch.", photo: "Walima table setting, white roses", venue: "Al Fazal Royal Marquee", address: "", mapQuery: "31.13235351166824,72.73714112883572", schedule: [["11:30 AM", "Guest Arrival", ""], ["12:00 PM", "Couple Entrance", ""], ["1:00 PM", "Lunch", ""], ["4:00 PM", "Closing", ""]] },
+  { id: "walima", name: "Walima", day: "Sunday", date: "17 January 2027", short: "Sun 17 Jan", time: "11:30 AM – 4:00 PM", dress: "Formal western suit", description: "Join our families for an afternoon of gratitude, warm wishes, and lunch.", photo: "Walima table setting, white roses", venue: "Al Fazal Royal Marquee", address: "Samundari Road", city: "Gojra", mapQuery: "31.13235351166824,72.73714112883572", schedule: [["11:30 AM", "Guest Arrival", ""], ["12:00 PM", "Couple Entrance", ""], ["1:00 PM", "Lunch", ""], ["4:00 PM", "Closing", ""]] },
 ];
 // Our Story rail. A repeated year is printed once — see page.tsx.
 export const milestones = [
@@ -62,7 +62,8 @@ export const verses = {
 // no "+" and no spaces (e.g. 923001234567). While it is empty the section shows
 // a marked placeholder instead of a broken link.
 export const rsvp = {
-  whatsapp: "923422362713",
+  // Add as many contacts as you like; entries with an empty number are hidden.
+  contacts: [{ label: "Bride’s Side", whatsapp: "923422362713" }, { label: "Groom’s Side", whatsapp: "" }],
   by: "[RSVP by date]",
   message: `Assalam-o-Alaikum! This is [your name]. I would love to confirm my attendance at the wedding of ${wedding.bride} and ${wedding.groom}, ${wedding.date}, In sha Allah.`,
 };
