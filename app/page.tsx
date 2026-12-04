@@ -14,7 +14,7 @@ export default function Home() {
         <div className="hero-copy center">
           <p className="arabic hero-enter delay-bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
           <div className="hero-enter delay-ornament"><Ornament /></div>
-          <h1><span className="mask"><span className="name-enter delay-bride">{wedding.bride}</span></span><em className="hero-enter delay-groom">&amp;</em><span className="mask"><span className="name-enter delay-groom">{wedding.groom}</span></span></h1>
+          <h1><span className="mask"><span className="name-enter delay-bride">Daughter of Tahir Hussain</span></span><em className="hero-enter delay-groom">&amp;</em><span className="mask"><span className="name-enter delay-groom">{wedding.groom}</span></span></h1>
           <p className="body hero-enter delay-intro">With the blessings of Allah, we invite you to join us as we begin our life together.</p>
           <p className="meta hero-enter delay-date">{wedding.date}<span className="inline-diamond" />{wedding.city}</p>
           <Countdown />
