@@ -2,17 +2,17 @@
 export const wedding = {
   bride: "Rameen Anjum", groom: "Jhanzaib Ali", monogram: "R & J",
   brideParents: "Mr. & Mrs. Tahir Hussain", groomParents: "Mr. & Mrs. Anwar Baig",
-  // The wedding day is Baraat & Nikkah — keep in step with events[1].
+  // The wedding day is the Baraat — keep in step with events[1].
   date: "16 January 2027", dateNumeric: "16 · 01 · 2027", weekday: "Saturday",
   city: "Faisalabad", target: "2027-01-16T11:30:00+05:00",
   story: "[A short introduction to the couple, how they met, and the journey that brought their families together.]",
   // The closing section adds the "#" and separates them with a gold diamond.
-  hashtags: ["RameenFindsHerAli", "RJ2027"],
+  hashtags: ["RameenFindsHerJhanzaib", "RamZaib"],
 };
 export const events = [
-  { id: "mehndi", name: "Mehndi", day: "Friday", date: "15 January 2027", short: "Fri 15 Jan", time: "7:00 PM", dress: "White eastern traditional with shawl or chadar", description: "An evening of colour, candlelight, and celebration with our loved ones.", photo: "Mehndi florals, marigold & candlelight", venue: "Bride's Home", address: "Partab Nagar", mapQuery: "31.412519,73.066630", schedule: [["7:00 PM", "Guest Arrival", ""], ["7:30 PM", "Family Entrance", ""], ["8:00 PM", "Mehndi Celebration", ""], ["9:00 PM", "Dinner", ""], ["10:30 PM", "Closing", ""]] },
-  { id: "baraat", name: "Baraat & Nikkah", day: "Saturday", date: "16 January 2027", short: "Sat 16 Jan", time: "11:30 AM – 4:00 PM", dress: "Eastern traditional with waistcoat", description: "The baraat arrives, the nikkah is performed, and the day closes with lunch and rukhsati.", photo: "Baraat arrival, arched entrance, evening light", venue: "Defense Paradise Marquee & Marriage Hall", address: "", mapQuery: "31.3800113,73.043715", schedule: [["11:30 AM", "Guest Arrival", ""], ["12:00 PM", "Baraat Arrival", ""], ["12:45 PM", "Nikkah Ceremony", "Guests seated by 12:30 PM"], ["1:30 PM", "Lunch", ""], ["3:30 PM", "Rukhsati", ""]] },
-  { id: "walima", name: "Walima", day: "Sunday", date: "17 January 2027", short: "Sun 17 Jan", time: "7:00 PM", dress: "Formal western suit", description: "Join our families for an evening of gratitude, warm wishes, and dinner.", photo: "Walima table setting, white roses", venue: "[Venue Name]", address: "[Street address, area]", mapQuery: "", schedule: [["7:00 PM", "Guest Arrival", ""], ["7:30 PM", "Couple Entrance", ""], ["8:30 PM", "Dinner", ""], ["10:30 PM", "Closing", ""]] },
+  { id: "mehndi", name: "Mehndi & Nikkah", day: "Thursday", date: "14 January 2027", short: "Thu 14 Jan", time: "5:00 PM", dress: "White eastern traditional with shawl or chadar", description: "The nikkah is performed, followed by an evening of colour, candlelight, and celebration with our loved ones.", photo: "Mehndi florals, marigold & candlelight", venue: "Bride's Home", address: "Partab Nagar", mapQuery: "31.412519,73.066630", schedule: [["5:00 PM", "Guest Arrival", ""], ["5:30 PM", "Nikkah Ceremony", ""], ["6:30 PM", "Mehndi Celebration", ""], ["8:00 PM", "Dinner", ""], ["9:30 PM", "Closing", ""]] },
+  { id: "baraat", name: "Baraat", day: "Saturday", date: "16 January 2027", short: "Sat 16 Jan", time: "11:30 AM – 4:00 PM", dress: "Eastern traditional with waistcoat", description: "The baraat arrives, and the day closes with lunch and rukhsati.", photo: "Baraat arrival, arched entrance, evening light", venue: "Defense Paradise Marquee & Marriage Hall", address: "", mapQuery: "31.3800113,73.043715", schedule: [["11:30 AM", "Guest Arrival", ""], ["12:00 PM", "Baraat Arrival", ""], ["1:30 PM", "Lunch", ""], ["3:30 PM", "Rukhsati", ""]] },
+  { id: "walima", name: "Walima", day: "Sunday", date: "17 January 2027", short: "Sun 17 Jan", time: "11:30 AM – 4:00 PM", dress: "Formal western suit", description: "Join our families for an afternoon of gratitude, warm wishes, and lunch.", photo: "Walima table setting, white roses", venue: "Al Fazal Royal Marquee", address: "", mapQuery: "31.13235351166824,72.73714112883572", schedule: [["11:30 AM", "Guest Arrival", ""], ["12:00 PM", "Couple Entrance", ""], ["1:00 PM", "Lunch", ""], ["4:00 PM", "Closing", ""]] },
 ];
 // Our Story rail. A repeated year is printed once — see page.tsx.
 export const milestones = [
@@ -67,7 +67,7 @@ export const rsvp = {
   message: `Assalam-o-Alaikum! This is [your name]. I would love to confirm my attendance at the wedding of ${wedding.bride} and ${wedding.groom}, ${wedding.date}, In sha Allah.`,
 };
 
-export const navigation =[["hero", "Home"], ["invitation", "Invitation"], ["story", "Our Story"], ["events", "Events"], ["families", "Families"], ["party", "Bride’s Side"], ["schedule", "Schedule"], ["venue", "Venue"], ["rsvp", "RSVP"]];
+export const navigation =[["hero", "Home"], ["invitation", "Invitation"], ["story", "Our Story"], ["events", "Events"], ["party", "Bride’s Side"], ["schedule", "Schedule"], ["venue", "Venue"], ["rsvp", "RSVP"]];
 // `position` is optional object-position ("50% 70%" shows more of the lower
 // image). These arch crops are tight, so it controls what actually survives.
 export const photos: Record<string, { src: string; alt: string; position?: string; zoom?: number }> = {
