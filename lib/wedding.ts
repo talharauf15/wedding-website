@@ -1,13 +1,13 @@
 // Replace the marked copy and add local images in public/images before sharing.
 export const wedding = {
-  bride: "Rameen Anjum", groom: "Jhanzaib Ali", monogram: "R & J",
+  bride: "Daughter of Tahir Hussain", groom: "Jhanzaib Ali", monogram: "R & J",
   brideParents: "Mr. & Mrs. Tahir Hussain", groomParents: "Mr. & Mrs. Anwar Baig",
   // The wedding day is the Baraat — keep in step with events[1].
   date: "16 January 2027", dateNumeric: "16 · 01 · 2027", weekday: "Saturday",
   city: "Faisalabad", target: "2027-01-16T11:30:00+05:00",
   story: "[A short introduction to the couple, how they met, and the journey that brought their families together.]",
   // The closing section adds the "#" and separates them with a gold diamond.
-  hashtags: ["RameenFindsHerJhanzaib", "RamZaib"],
+  hashtags: ["DaughterOfTahirHussainFindsJhanzaib"],
 };
 export const events = [
   { id: "mehndi", name: "Mehndi & Nikkah", day: "Thursday", date: "14 January 2027", short: "Thu 14 Jan", time: "5:00 PM", dress: "White eastern traditional with shawl or chadar", description: "The nikkah is performed, followed by an evening of colour, candlelight, and celebration with our loved ones.", photo: "Mehndi florals, marigold & candlelight", venue: "Bride's Home", address: "House # P91, Street # 5, Qasimabad, Jhang Road", mapQuery: "31.412519,73.066630", schedule: [["5:00 PM", "Guest Arrival", ""], ["5:30 PM", "Nikkah Ceremony", ""], ["6:30 PM", "Mehndi Celebration", ""], ["8:00 PM", "Dinner", ""], ["9:30 PM", "Closing", ""]] },
@@ -58,14 +58,9 @@ export const verses = {
   },
 };
 
-// RSVP goes to WhatsApp. `whatsapp` is a full international number, digits only,
-// no "+" and no spaces (e.g. 923001234567). While it is empty the section shows
-// a marked placeholder instead of a broken link.
+// RSVP: guests are asked to respond to these hosts.
 export const rsvp = {
-  // Add as many contacts as you like; entries with an empty number are hidden.
-  contacts: [{ label: "Bride’s Side", whatsapp: "923422362713" }, { label: "Groom’s Side", whatsapp: "" }],
-  by: "[RSVP by date]",
-  message: `Assalam-o-Alaikum! This is [your name]. I would love to confirm my attendance at the wedding of ${wedding.bride} and ${wedding.groom}, ${wedding.date}, In sha Allah.`,
+  names: ["Asghar Hussain", "Muhammad Nawaz", "Ali Ijaz", "Rauf & Sons", "Imran Akram", "Mukeet & Sons", "Muhammad Basit"],
 };
 
 export const navigation =[["hero", "Home"], ["invitation", "Invitation"], ["story", "Our Story"], ["events", "Events"], ["party", "Bride’s Side"], ["schedule", "Schedule"], ["venue", "Venue"], ["rsvp", "RSVP"]];

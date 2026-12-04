@@ -14,7 +14,7 @@ export default function Home() {
         <div className="hero-copy center">
           <p className="arabic hero-enter delay-bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
           <div className="hero-enter delay-ornament"><Ornament /></div>
-          <h1><span className="mask"><span className="name-enter delay-bride">Daughter of Tahir Hussain</span></span><em className="hero-enter delay-groom">&amp;</em><span className="mask"><span className="name-enter delay-groom">{wedding.groom}</span></span></h1>
+          <h1><span className="mask"><span className="name-enter delay-bride">{wedding.bride}</span></span><em className="hero-enter delay-groom">&amp;</em><span className="mask"><span className="name-enter delay-groom">{wedding.groom}</span></span></h1>
           <p className="body hero-enter delay-intro">With the blessings of Allah, we invite you to join us as we begin our life together.</p>
           <p className="meta hero-enter delay-date">{wedding.date}<span className="inline-diamond" />{wedding.city}</p>
           <Countdown />
@@ -58,12 +58,8 @@ export default function Home() {
 
 
       <section id="rsvp" className="section rsvp center"><Heading label="RSVP">Will you join <em>us</em>?</Heading>
-        <p className="body reveal">Kindly let us know so we can keep a place for you. A message on WhatsApp is all it takes.</p>
-        <p className="meta reveal">Kindly respond by {rsvp.by}</p>
-        <div className="rsvp-actions reveal">
-          {rsvp.contacts.filter((c) => c.whatsapp).map((c) => <a key={c.label} className="btn btn-solid" target="_blank" rel="noopener noreferrer" href={`https://wa.me/${c.whatsapp}?text=${encodeURIComponent(rsvp.message)}`}>RSVP · {c.label}</a>)}
-          {!rsvp.contacts.some((c) => c.whatsapp) && <p className="venue-pending">The WhatsApp number will be shared here once confirmed.</p>}
-        </div>
+        <p className="meta reveal">Muntazir · Awaiting you with love</p>
+        <ul className="rsvp-actions reveal">{rsvp.names.map((n) => <li key={n}>{n}</li>)}</ul>
       </section>
 
       <section id="closing" className="closing"><div className="closing-background" data-parallax="40"><Photo id="closing" /><div className="closing-wash" /></div><Arch /><div className="closing-copy center"><p className="eyebrow reveal">Until then</p><h2 className="reveal">We can’t wait to<br /><em>celebrate</em> with you</h2><p className="body reveal">Your presence, prayers and duas mean the world to us.</p><Ornament /><p className="closing-names reveal">{wedding.bride}<em>&amp;</em>{wedding.groom}</p><p className="meta reveal">{wedding.dateNumeric}</p><p className="hashtag reveal">{wedding.hashtags.map((tag, i) => <span key={tag}>{i > 0 && <span className="inline-diamond" />}#{tag}</span>)}</p></div><footer><a className="monogram" href="#hero"><ArchMark />{wedding.monogram}</a><p>With love, from our families to yours</p><a href="#hero">{wedding.city} · 2027 <span aria-hidden="true">↑</span></a></footer></section>

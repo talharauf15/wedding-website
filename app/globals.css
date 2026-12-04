@@ -214,7 +214,7 @@ html[data-opening] .opening-copy { opacity: 0; }
 .rsvp { background: var(--ivory); }
 .rsvp > .body { max-width: 380px; margin: 24px auto 0; }
 .rsvp > .meta { margin-top: 16px; }
-.rsvp-actions { width: 100%; max-width: 360px; margin-top: 32px; display: grid; gap: 12px; }
+.rsvp-actions { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; font-family: var(--serif, inherit); font-size: 20px; color: #1b3a2b; }
 
 .schedule { background: var(--green); color: var(--ivory2); }
 .schedule h2, .schedule h3, .schedule h4 { color: var(--ivory2); }
