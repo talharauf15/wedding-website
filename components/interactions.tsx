@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { events, navigation, wedding } from "@/lib/wedding";
+import { navigation, wedding, type events as allEvents } from "@/lib/wedding";
+type Event = (typeof allEvents)[number];
 import { ArchMark } from "./primitives";
 
 export function MotionController() {
@@ -43,7 +44,7 @@ export function MotionController() {
   return null;
 }
 
-export function Navigation() {
+export function Navigation({ links }: { links: string[][] }) {
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -55,25 +56,29 @@ export function Navigation() {
   }, [open]);
   const close = () => { setOpen(false); trigger.current?.focus(); };
   return <>
-    <header className="navigation"><a className="monogram" href="#hero" aria-label="Back to home"><ArchMark />{wedding.monogram}</a><nav className="desktop-nav" aria-label="Main navigation">{navigation.map(([id, name]) => <a key={id} href={`#${id}`}>{name}</a>)}</nav><button ref={trigger} className="burger" aria-label="Open menu" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(true)}><span /><span /></button></header>
-    <dialog ref={dialog} id="mobile-menu" className="mobile-menu" onCancel={close} onClose={() => setOpen(false)} aria-label="Navigation menu"><div className="menu-top"><span className="monogram"><ArchMark />{wedding.monogram}</span><button autoFocus onClick={close} aria-label="Close menu">×</button></div><nav aria-label="Mobile navigation">{navigation.map(([id, name], i) => <a key={id} href={`#${id}`} style={{ animationDelay: `${i * 60}ms` }} onClick={close}>{name}</a>)}</nav></dialog>
+    <header className="navigation"><a className="monogram" href="#hero" aria-label="Back to home"><ArchMark />{wedding.monogram}</a><nav className="desktop-nav" aria-label="Main navigation">{links.map(([id, name]) => <a key={id} href={`#${id}`}>{name}</a>)}</nav><button ref={trigger} className="burger" aria-label="Open menu" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(true)}><span /><span /></button></header>
+    <dialog ref={dialog} id="mobile-menu" className="mobile-menu" onCancel={close} onClose={() => setOpen(false)} aria-label="Navigation menu"><div className="menu-top"><span className="monogram"><ArchMark />{wedding.monogram}</span><button autoFocus onClick={close} aria-label="Close menu">×</button></div><nav aria-label="Mobile navigation">{links.map(([id, name], i) => <a key={id} href={`#${id}`} style={{ animationDelay: `${i * 60}ms` }} onClick={close}>{name}</a>)}</nav></dialog>
   </>;
 }
 
-export function Countdown() {
+export function Countdown({ date, target }: { date: string; target: string }) {
   const [values, setValues] = useState<string[]>(["—", "—", "—", "—"]);
   useEffect(() => {
-    const tick = () => { const seconds = Math.max(0, Math.floor((Date.parse(wedding.target) - Date.now()) / 1000)); setValues([Math.floor(seconds / 86400), Math.floor(seconds % 86400 / 3600), Math.floor(seconds % 3600 / 60), seconds % 60].map(v => String(v).padStart(2, "0"))); };
+    const tick = () => { const seconds = Math.max(0, Math.floor((Date.parse(target) - Date.now()) / 1000)); setValues([Math.floor(seconds / 86400), Math.floor(seconds % 86400 / 3600), Math.floor(seconds % 3600 / 60), seconds % 60].map(v => String(v).padStart(2, "0"))); };
     tick(); const timer = setInterval(tick, 1000); return () => clearInterval(timer);
-  }, []);
-  return <div className="countdown hero-enter delay-count" role="timer" aria-label={`Countdown to ${wedding.date}`} aria-live="off">{["Days", "Hours", "Mins", "Secs"].map((label, i) => <div key={label}><span className="count-number" key={values[i]}>{values[i]}</span><span className="count-label">{label}</span></div>)}</div>;
+  }, [target]);
+  return <div className="countdown hero-enter delay-count" role="timer" aria-label={`Countdown to ${date}`} aria-live="off">{["Days", "Hours", "Mins", "Secs"].map((label, i) => <div key={label}><span className="count-number" key={values[i]}>{values[i]}</span><span className="count-label">{label}</span></div>)}</div>;
 }
 
-export function Schedule() {
-  const [selected, setSelected] = useState(1);
+// Gets only the guest's events as props: importing the full list here would ship
+// every event to the browser in the JS bundle.
+export function Schedule({ events }: { events: Event[] }) {
+  const start = Math.max(0, events.findIndex(e => e.id === "baraat"));
+  const [selected, setSelected] = useState(start);
   const [fading, setFading] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [focused, setFocused] = useState(1);
+  const [focused, setFocused] = useState(start);
+  const n = events.length;
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
   const choose = (index: number) => {
@@ -82,9 +87,9 @@ export function Schedule() {
   };
   const event = events[selected];
   return <div className="schedule-content reveal">
-    <div className="tabs" role="tablist" aria-label="Wedding event schedules">{events.map((item, i) => <button key={item.id} ref={el => { refs.current[i] = el; }} id={`tab-${item.id}`} role="tab" aria-selected={selected === i} aria-controls="schedule-panel" tabIndex={focused === i ? 0 : -1} onClick={() => choose(i)} onKeyDown={e => { let next = i; if (e.key === "ArrowRight") next = (i + 1) % 3; else if (e.key === "ArrowLeft") next = (i + 2) % 3; else if (e.key === "Home") next = 0; else if (e.key === "End") next = 2; else return; e.preventDefault(); refs.current[next]?.focus(); choose(next); }}>{item.name}</button>)}</div>
+    <div className="tabs" role="tablist" aria-label="Wedding event schedules">{events.map((item, i) => <button key={item.id} ref={el => { refs.current[i] = el; }} id={`tab-${item.id}`} role="tab" aria-selected={selected === i} aria-controls="schedule-panel" tabIndex={focused === i ? 0 : -1} onClick={() => choose(i)} onKeyDown={e => { let next = i; if (e.key === "ArrowRight") next = (i + 1) % n; else if (e.key === "ArrowLeft") next = (i + n - 1) % n; else if (e.key === "Home") next = 0; else if (e.key === "End") next = n - 1; else return; e.preventDefault(); refs.current[next]?.focus(); choose(next); }}>{item.name}</button>)}</div>
     <div id="schedule-panel" role="tabpanel" aria-labelledby={`tab-${event.id}`} tabIndex={0} className={`schedule-panel ${fading ? "fading" : ""}`}>
-      <div className="schedule-title"><h3>{event.name}</h3><p className="meta">{event.day} {event.date}</p><p className="body">{event.venue} · {wedding.city}</p></div>
+      <div className="schedule-title"><h3>{event.name}</h3><p className="meta">{event.day} {event.date}</p><p className="body">{event.venue} · {event.city ?? wedding.city}</p></div>
       <div key={event.id} className="schedule-rail">{event.schedule.map(([time, name, note], i) => <div className="timeline-row" key={name} style={{ animationDelay: `${i * 60}ms` }}><span className="timeline-time">{time}</span><div className="timeline-copy"><h4>{name}</h4>{note && <p>{note}</p>}</div></div>)}</div>
     </div>
   </div>;

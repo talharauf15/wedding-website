@@ -10,10 +10,23 @@ export const wedding = {
   hashtags: ["DaughterOfTahirHussainFindsJhanzaib"],
 };
 export const events = [
-  { id: "mehndi", name: "Mehndi & Nikkah", day: "Thursday", date: "14 January 2027", short: "Thu 14 Jan", time: "5:00 PM", dress: "White eastern traditional with shawl or chadar", description: "The nikkah is performed, followed by an evening of colour, candlelight, and celebration with our loved ones.", photo: "Mehndi florals, marigold & candlelight", venue: "Bride's Home", address: "House # P91, Street # 5, Qasimabad, Jhang Road", mapQuery: "31.412519,73.066630", schedule: [["5:00 PM", "Guest Arrival", ""], ["5:30 PM", "Nikkah Ceremony", ""], ["6:30 PM", "Mehndi Celebration", ""], ["8:00 PM", "Dinner", ""], ["9:30 PM", "Closing", ""]] },
-  { id: "baraat", name: "Baraat", day: "Saturday", date: "16 January 2027", short: "Sat 16 Jan", time: "11:30 AM – 3:30 PM", dress: "Eastern traditional with waistcoat", description: "The baraat arrives, and the day closes with lunch and rukhsati.", photo: "Baraat arrival, arched entrance, evening light", venue: "Defense Paradise Marquee & Marriage Hall", address: "Eden Villas, Risalewala Rd", mapQuery: "31.3800113,73.043715", schedule: [["11:30 AM", "Guest Arrival", ""], ["12:00 PM", "Baraat Arrival", ""], ["1:30 PM", "Lunch", ""], ["3:30 PM", "Rukhsati", ""]] },
-  { id: "walima", name: "Walima", day: "Sunday", date: "17 January 2027", short: "Sun 17 Jan", time: "11:30 AM – 4:00 PM", dress: "Formal western suit", description: "Join our families for an afternoon of gratitude, warm wishes, and lunch. Departure will be at 10:00 AM.", photo: "Walima table setting, white roses", venue: "Al Fazal Royal Marquee", address: "Samundari Road", city: "Gojra", mapQuery: "31.13235351166824,72.73714112883572", schedule: [["10:00 AM", "Departure", ""], ["11:30 AM", "Guest Arrival", ""], ["12:00 PM", "Couple Entrance", ""], ["1:00 PM", "Lunch", ""], ["4:00 PM", "Closing", ""]] },
+  { id: "mehndi", name: "Mehndi & Nikkah", day: "Thursday", date: "14 January 2027", short: "Thu 14 Jan", target: "2027-01-14T17:00:00+05:00", time: "5:00 PM", dress: "White eastern traditional with shawl or chadar", description: "The nikkah is performed, followed by an evening of colour, candlelight, and celebration with our loved ones.", photo: "Mehndi florals, marigold & candlelight", venue: "Bride's Home", address: "House # P91, Street # 5, Qasimabad, Jhang Road", mapQuery: "31.412519,73.066630", schedule: [["5:00 PM", "Guest Arrival", ""], ["5:30 PM", "Nikkah Ceremony", ""], ["6:30 PM", "Mehndi Celebration", ""], ["8:00 PM", "Dinner", ""], ["9:30 PM", "Closing", ""]] },
+  { id: "baraat", name: "Baraat", day: "Saturday", date: "16 January 2027", short: "Sat 16 Jan", target: "2027-01-16T11:30:00+05:00", time: "11:30 AM – 3:30 PM", dress: "Eastern traditional with waistcoat", description: "The baraat arrives, and the day closes with lunch and rukhsati.", photo: "Baraat arrival, arched entrance, evening light", venue: "Defense Paradise Marquee & Marriage Hall", address: "Eden Villas, Risalewala Rd", mapQuery: "31.3800113,73.043715", schedule: [["11:30 AM", "Guest Arrival", ""], ["12:00 PM", "Baraat Arrival", ""], ["1:30 PM", "Lunch", ""], ["3:30 PM", "Rukhsati", ""]] },
+  { id: "walima", name: "Walima", day: "Sunday", date: "17 January 2027", short: "Sun 17 Jan", target: "2027-01-17T11:30:00+05:00", time: "11:30 AM – 4:00 PM", dress: "Formal western suit", description: "Join our families for an afternoon of gratitude, warm wishes, and lunch. Departure will be at 10:00 AM.", photo: "Walima table setting, white roses", venue: "Al Fazal Royal Marquee", address: "Samundari Road", city: "Gojra", mapQuery: "31.13235351166824,72.73714112883572", schedule: [["10:00 AM", "Departure", ""], ["11:30 AM", "Guest Arrival", ""], ["12:00 PM", "Couple Entrance", ""], ["1:00 PM", "Lunch", ""], ["4:00 PM", "Closing", ""]] },
 ];
+// Invite links: yoursite.com/?i=<code>. Each code shows only its events. No code
+// or an unknown code shows the invitation without events, dates or contacts.
+// Codes are random so guests can't guess another one; replace one to revoke it.
+export const invites: Record<string, string[]> = {
+  zcpnix: ["mehndi"],
+  pvf1de: ["baraat"],
+  xqoc2a: ["walima"],
+  uun1fx: ["mehndi", "baraat"],
+  ni99dd: ["mehndi", "walima"],
+  mup2fj: ["baraat", "walima"],
+  va5bsi: ["mehndi", "baraat", "walima"],
+};
+export const guestEvents = (code: unknown) => typeof code === "string" && Object.hasOwn(invites, code) ? events.filter(e => invites[code].includes(e.id)) : [];
 // Our Story rail. A repeated year is printed once — see page.tsx.
 export const milestones = [
   { year: "2022", title: "Our Families Met", note: "1 August 2022" },

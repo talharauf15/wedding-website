@@ -10,8 +10,8 @@ import { wedding } from "@/lib/wedding";
 import { ArchMark } from "@/components/primitives";
 
 export const metadata: Metadata = {
-  title: `${wedding.bride} & ${wedding.groom} — ${wedding.date}`,
-  description: `Join us to celebrate our wedding on ${wedding.date}, in ${wedding.city}, Pakistan. Events, ceremony details and directions.`,
+  title: `${wedding.bride} & ${wedding.groom} — Wedding Invitation`,
+  description: `Join us to celebrate our wedding in ${wedding.city}, Pakistan.`,
   robots: { index: false, follow: false },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#F8F5EF" };
