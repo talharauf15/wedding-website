@@ -25,7 +25,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ i
         <div className="hero-copy center">
           <p className="arabic hero-enter delay-bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
           <div className="hero-enter delay-ornament"><Ornament /></div>
-          {typeof code === "string" && coupleInvites.includes(code) && <figure className={`hero-couple ${events.length === 1 ? "corner" : ""}`} aria-hidden="true"><img src="/images/couple.webp" alt="" width={395} height={617} fetchPriority="high" /></figure>}
+          {typeof code === "string" && coupleInvites.includes(code) && <figure className="hero-couple" aria-hidden="true"><img src="/images/couple.webp" alt="" width={395} height={617} fetchPriority="high" /></figure>}
           <h1><span className="mask"><span className="name-enter delay-bride">{wedding.bride}</span></span><em className="hero-enter delay-groom">&amp;</em><span className="mask"><span className="name-enter delay-groom">{wedding.groom}</span></span></h1>
           <p className="body hero-enter delay-intro">With the blessings of Allah, we invite you to join us as we begin our life together.</p>
           {main && <><p className="meta hero-enter delay-date">{main.date}<span className="inline-diamond" />{main.city ?? wedding.city}</p>
