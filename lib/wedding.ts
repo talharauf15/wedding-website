@@ -20,12 +20,15 @@ export const events = [
 export const invites: Record<string, string[]> = {
   zcpnix: ["mehndi"],
   pvf1de: ["baraat"],
+  "1fqpgm": ["baraat"],
   xqoc2a: ["walima"],
   uun1fx: ["mehndi", "baraat"],
   ni99dd: ["mehndi", "walima"],
   mup2fj: ["baraat", "walima"],
   va5bsi: ["mehndi", "baraat", "walima"],
 };
+// Invite codes that show the illustrated couple in the hero.
+export const coupleInvites = ["va5bsi", "pvf1de"];
 export const guestEvents = (code: unknown) => typeof code === "string" && Object.hasOwn(invites, code) ? events.filter(e => invites[code].includes(e.id)) : [];
 // Our Story rail. A repeated year is printed once — see page.tsx.
 export const milestones = [

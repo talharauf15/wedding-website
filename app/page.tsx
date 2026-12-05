@@ -1,14 +1,15 @@
 import { Arch, ArchMark, Heading, Ornament, Photo, Verse } from "@/components/primitives";
 import { Countdown, MotionController, Navigation, Schedule } from "@/components/interactions";
 import { Opening } from "@/components/opening";
-import { brideParty, guestEvents, milestones, navigation, photos, rsvp, verses, wedding } from "@/lib/wedding";
+import { brideParty, coupleInvites, guestEvents, milestones, navigation, photos, rsvp, verses, wedding } from "@/lib/wedding";
 
 const counts = ["One day", "Two days", "Three days"];
 const venuePhoto = (id: string) => `venue${id[0].toUpperCase()}${id.slice(1)}`;
 
 // Server-side filter: events a guest isn't invited to never reach their phone.
 export default async function Home({ searchParams }: { searchParams: Promise<{ i?: string | string[] }> }) {
-  const events = guestEvents((await searchParams).i);
+  const { i: code } = await searchParams;
+  const events = guestEvents(code);
   const invited = events.length > 0;
   const main = events.find(e => e.id === "baraat") ?? events[0];
   // The bride's side is hidden from the base URL and from Walima-only combinations; the all-three invite sees it.
@@ -24,7 +25,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ i
         <div className="hero-copy center">
           <p className="arabic hero-enter delay-bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
           <div className="hero-enter delay-ornament"><Ornament /></div>
-          {events.length === 3 && <figure className="hero-couple" aria-hidden="true"><img src="/images/couple.webp" alt="" width={395} height={617} fetchPriority="high" /></figure>}
+          {typeof code === "string" && coupleInvites.includes(code) && <figure className={`hero-couple ${events.length === 1 ? "corner" : ""}`} aria-hidden="true"><img src="/images/couple.webp" alt="" width={395} height={617} fetchPriority="high" /></figure>}
           <h1><span className="mask"><span className="name-enter delay-bride">{wedding.bride}</span></span><em className="hero-enter delay-groom">&amp;</em><span className="mask"><span className="name-enter delay-groom">{wedding.groom}</span></span></h1>
           <p className="body hero-enter delay-intro">With the blessings of Allah, we invite you to join us as we begin our life together.</p>
           {main && <><p className="meta hero-enter delay-date">{main.date}<span className="inline-diamond" />{main.city ?? wedding.city}</p>
