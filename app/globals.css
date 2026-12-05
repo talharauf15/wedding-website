@@ -130,6 +130,16 @@ html[data-opening] .opening-copy { opacity: 0; }
 .hero-copy > .body { max-width: 300px; }
 .hero-copy > .btn { width: 100%; }
 .hero-enter { animation: rise .9s var(--e) both; }
+/* Illustrated couple standing in a gold-lined arch: the arch draws up, they rise into it, then breathe. */
+.hero-couple { position: relative; width: min(70vw, 270px); aspect-ratio: 395 / 520; margin: 4px 0 6px; display: flex; justify-content: center; align-items: flex-end; }
+.hero-couple-arch { position: absolute; inset: 6% 4% 0; width: 92%; height: 94%; overflow: visible; transform-origin: 50% 100%; animation: arch-up 1.4s var(--e) .5s both; }
+.hero-couple-arch path { fill: none; stroke: var(--gold); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.hero-couple-arch path:first-child { fill: var(--ivory3); }
+.hero-couple::after { content: ""; position: absolute; bottom: -6px; left: 12%; right: 12%; height: 14px; border-radius: 50%; background: radial-gradient(closest-side, #18392b40, transparent); }
+.hero-couple img { position: relative; z-index: 1; width: 100%; height: auto; max-height: 108%; object-fit: contain; object-position: bottom; animation: couple-rise 1.6s var(--e) 1s both, couple-breathe 6s ease-in-out 2.6s infinite; transform-origin: 50% 100%; }
+@keyframes arch-up { from { opacity: 0; transform: scaleY(.6); } to { opacity: 1; transform: none; } }
+@keyframes couple-rise { from { opacity: 0; transform: translateY(24px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes couple-breathe { 50% { transform: translateY(-3px); } }
 .delay-bismillah { animation-name: fade; animation-duration: 1.4s; animation-delay: .1s; }
 .delay-ornament { animation-delay: 1.2s; }
 .delay-bride { animation-delay: 1.9s; }
@@ -405,6 +415,6 @@ footer > a:last-child { display: flex; min-height: 44px; align-items: center; ga
   *, *::before, *::after { animation-duration: .2s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .2s !important; transition-delay: 0s !important; }
   .motion-ready .reveal:not(.visible) { opacity: 1; transform: none; }
   .motion-ready .draw path { stroke-dashoffset: 0; }
-  .hero-enter, .name-enter, .hero-photo, .timeline-row { animation-name: fade !important; transform: none !important; }
+  .hero-enter, .name-enter, .hero-photo, .timeline-row, .hero-couple img, .hero-couple-arch { animation-name: fade !important; transform: none !important; }
   [data-parallax] { transform: none !important; }
 }
