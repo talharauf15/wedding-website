@@ -131,7 +131,7 @@ html[data-opening] .opening-copy { opacity: 0; }
 .hero-copy > .btn { width: 100%; }
 .hero-enter { animation: rise .9s var(--e) both; }
 /* Illustrated couple: rises in, then breathes. */
-.hero-couple { position: relative; width: min(56vw, 215px); aspect-ratio: 395 / 617; margin: 4px auto 6px; }
+.hero-couple { position: relative; width: min(44vw, 170px); aspect-ratio: 395 / 617; margin: 4px auto 6px; }
 .hero-couple::after { content: ""; position: absolute; bottom: -6px; left: 12%; right: 12%; height: 14px; border-radius: 50%; background: radial-gradient(closest-side, #18392b40, transparent); }
 .hero-couple img { position: relative; z-index: 1; width: 100%; height: auto; max-height: 108%; object-fit: contain; object-position: bottom; animation: couple-rise 1.6s var(--e) 1s both, couple-breathe 6s ease-in-out 2.6s infinite; transform-origin: 50% 100%; }
 @keyframes couple-rise { from { opacity: 0; transform: translateY(24px) scale(.96); } to { opacity: 1; transform: none; } }
