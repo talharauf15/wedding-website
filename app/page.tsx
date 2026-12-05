@@ -24,7 +24,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ i
         <div className="hero-copy center">
           <p className="arabic hero-enter delay-bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
           <div className="hero-enter delay-ornament"><Ornament /></div>
-          <figure className="hero-couple" aria-hidden="true"><svg className="hero-couple-arch" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100V63.3C0 24.7 31.8 12.7 50 0C68.2 12.7 100 24.7 100 63.3V100Z" /><path d="M4 100V64C4 28 34 16 50 4.5C66 16 96 28 96 64V100" /></svg><img src="/images/couple.webp" alt="" width={395} height={617} fetchPriority="high" /></figure>
+          {events.length === 3 && <figure className="hero-couple" aria-hidden="true"><img src="/images/couple.webp" alt="" width={395} height={617} fetchPriority="high" /></figure>}
           <h1><span className="mask"><span className="name-enter delay-bride">{wedding.bride}</span></span><em className="hero-enter delay-groom">&amp;</em><span className="mask"><span className="name-enter delay-groom">{wedding.groom}</span></span></h1>
           <p className="body hero-enter delay-intro">With the blessings of Allah, we invite you to join us as we begin our life together.</p>
           {main && <><p className="meta hero-enter delay-date">{main.date}<span className="inline-diamond" />{main.city ?? wedding.city}</p>
