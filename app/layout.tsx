@@ -10,6 +10,8 @@ import { wedding } from "@/lib/wedding";
 import { ArchMark } from "@/components/primitives";
 
 export const metadata: Metadata = {
+  // Absolute base so link-preview crawlers (WhatsApp etc.) can resolve app/opengraph-image.jpg.
+  metadataBase: new URL("https://wedding-of-daughter-of-tahir-hussain.vercel.app"),
   title: `${wedding.bride} & ${wedding.groom} — Wedding Invitation`,
   description: `Join us to celebrate our wedding in ${wedding.city}, Pakistan.`,
   robots: { index: false, follow: false },
